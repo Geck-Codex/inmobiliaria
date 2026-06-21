@@ -54,7 +54,7 @@ function Nav({ dark, toggleDark }: { dark: boolean; toggleDark: () => void }) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-[800] transition-all',
+        'fixed inset-x-0 top-0 z-[800] transition-all',
         scrolled
           ? 'border-b border-line bg-surface/90 backdrop-blur shadow-sm'
           : 'bg-transparent'
@@ -63,34 +63,58 @@ function Nav({ dark, toggleDark }: { dark: boolean; toggleDark: () => void }) {
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink"
+          className={cn(
+            'inline-flex items-center gap-1.5 text-sm font-medium transition-colors',
+            scrolled ? 'text-muted hover:text-ink' : 'text-white/80 hover:text-white'
+          )}
         >
-          <ArrowLeft size={16} /> <span className="hidden sm:inline">Índice</span>
+          <ArrowLeft size={16} aria-hidden="true" />{' '}
+          <span className="hidden sm:inline">Índice</span>
         </Link>
         <a href="#top" className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-theme bg-brand text-brand-fg">
-            <Building2 size={18} />
+            <Building2 size={18} aria-hidden="true" />
           </span>
-          <span className="text-lg font-extrabold tracking-tight text-ink">
-            Domus<span className="text-brand">Portal</span>
+          <span
+            className={cn(
+              'text-lg font-extrabold tracking-tight transition-colors',
+              scrolled ? 'text-ink' : 'text-white'
+            )}
+          >
+            Domus
+            <span className={scrolled ? 'text-brand' : 'text-sky-300'}>Portal</span>
           </span>
         </a>
-        <nav className="ml-6 hidden items-center gap-6 text-sm font-medium text-muted lg:flex">
-          <a href="#listados" className="hover:text-ink">Listados</a>
-          <a href="#hipoteca" className="hover:text-ink">Hipoteca</a>
-          <a href="#agentes" className="hover:text-ink">Agentes</a>
-          <a href="#contacto" className="hover:text-ink">Contacto</a>
+        <nav
+          className={cn(
+            'ml-6 hidden items-center gap-6 text-sm font-medium lg:flex',
+            scrolled ? 'text-muted' : 'text-white/80'
+          )}
+        >
+          <a href="#listados" className={scrolled ? 'hover:text-ink' : 'hover:text-white'}>Listados</a>
+          <a href="#hipoteca" className={scrolled ? 'hover:text-ink' : 'hover:text-white'}>Hipoteca</a>
+          <a href="#agentes" className={scrolled ? 'hover:text-ink' : 'hover:text-white'}>Agentes</a>
+          <a href="#contacto" className={scrolled ? 'hover:text-ink' : 'hover:text-white'}>Contacto</a>
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <DarkToggle dark={dark} onToggle={toggleDark} />
+          <DarkToggle
+            dark={dark}
+            onToggle={toggleDark}
+            className={cn(!scrolled && 'border-white/30 text-white ring-white/30')}
+          />
           <a
             href="#listados"
-            className="relative grid h-9 w-9 place-items-center rounded-full ring-1 ring-line text-ink hover:bg-surface-2"
-            aria-label="Favoritos"
+            className={cn(
+              'relative grid h-9 w-9 place-items-center rounded-full ring-1 transition-colors',
+              scrolled
+                ? 'ring-line text-ink hover:bg-surface-2'
+                : 'ring-white/30 text-white'
+            )}
+            aria-label={`Favoritos, ${favorites.length} guardadas`}
           >
-            <Heart size={18} />
+            <Heart size={18} aria-hidden="true" />
             {favorites.length > 0 && (
-              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[11px] font-bold tabular-nums text-white">
                 {favorites.length}
               </span>
             )}
@@ -151,7 +175,7 @@ export function PortalProposal() {
               />
               <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-bg" />
             </div>
-            <div className="relative mx-auto max-w-5xl px-4 pb-8 pt-16 text-center sm:px-6 sm:pt-24">
+            <div className="relative mx-auto max-w-5xl px-4 pb-8 pt-24 text-center sm:px-6 sm:pt-28">
               <motion.span
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}

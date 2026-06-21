@@ -189,20 +189,20 @@ export function LujoProposal() {
           {/* HERO — split editorial con hoja de especificaciones */}
           <section
             ref={heroRef}
-            className="grid min-h-screen grid-cols-1 border-b border-line pt-14 lg:grid-cols-12"
+            className="grid grid-cols-1 border-b border-line pt-14 lg:min-h-screen lg:grid-cols-12"
           >
-            <div className="flex flex-col justify-between px-5 py-10 sm:px-8 lg:col-span-7 lg:py-14">
+            <div className="flex flex-col gap-10 px-5 py-10 sm:px-8 lg:col-span-7 lg:justify-between lg:gap-0 lg:py-14">
               <div className="flex items-center justify-between">
                 <span className={kicker}>Portafolio — 2026</span>
                 <span className={kicker}>N° 02 / Propuestas</span>
               </div>
 
-              <div className="py-12 lg:py-0">
+              <div className="lg:py-0">
                 <motion.h1
                   initial={reduce ? false : { opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className="max-w-2xl text-balance font-display text-5xl font-medium leading-[0.98] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]"
+                  className="max-w-2xl text-balance break-words font-display text-[2.6rem] font-medium leading-[1.02] tracking-tight text-ink sm:text-6xl sm:leading-[0.98] lg:text-[5.5rem]"
                 >
                   Residencias diseñadas con precisión.
                 </motion.h1>

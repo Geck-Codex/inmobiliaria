@@ -221,7 +221,7 @@ export function BoutiqueProposal() {
                 <motion.h1
                   initial={reduce ? false : { opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-tight text-ink sm:text-7xl"
+                  className="mt-5 text-balance font-display text-[2.75rem] font-medium leading-[1.04] tracking-tight text-ink sm:text-6xl sm:leading-[1.02] lg:text-7xl"
                 >
                   Tu hogar,
                   <br />
